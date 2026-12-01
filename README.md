@@ -12,14 +12,25 @@ software, starting as a test engineer at Sling TV.
 - **[Curbcut](https://github.com/CaseyKelly/curbcut)** (co-creator, in development): an
   open-source AI agent that finds WCAG 2.1 AA accessibility issues, explains them in plain
   language, and drafts code fixes that a person approves before a pull request opens. I
-  built the evaluation dataset that scores its fixes, a sample site with seeded
-  accessibility bugs that CI scans on every push, and shared schemas.
-- **House Board** (co-creator with Casey Kelly, private, in development): a shared home
-  dashboard for a wall-mounted iPad and our phones. It brings our Google and iCloud calendars
-  into one agenda and keeps grocery lists and tasks in sync across devices, with Apple
-  Reminders sync on the way. Built with React, TypeScript and Supabase (row-level security,
-  Realtime, Edge Functions), with calendar credentials kept server-side in Supabase Vault.
-  Every panel works by keyboard and screen reader, with axe checks in every test run.
+  built its evaluation system: a versioned 51-case dataset, an eval runner with automated
+  scorers for the agent's fixes, and a sample site with seeded accessibility bugs that CI
+  scans on every push. I also wrote the project's test strategy and shared schemas.
+- **House Board** (co-creator with Casey Kelly, private, started Nov 2026): a shared home
+  dashboard for a wall-mounted iPad and our phones, with our calendars, groceries, tasks and
+  smart-home devices live on every device. I led most of the build with Claude Code as the
+  coding agent, with every change reviewed by a person and gated by CI:
+  - Google and iCloud (CalDAV) calendars in one agenda, with shared events shown once and
+    cached events when a calendar can't be reached
+  - An Apple Reminders sync endpoint, so groceries and tasks stay in step with our phones
+  - Offline mode (an app-shell service worker) and a wall mode that keeps the iPad on and
+    dims it at night
+  - The Playwright suite that gates every pull request: keyboard-only and axe accessibility
+    scans in light and dark mode at desktop and phone sizes, offline mode, live tests against
+    a local Supabase (sign-in, access rules, two-device realtime sync), and a smoke test of
+    every deploy
+
+  Built with React, TypeScript, Supabase (row-level security, Realtime, Edge Functions) and
+  Vercel. Every panel works by keyboard and screen reader.
 - **Water Reminder**: a native iOS app I'm building in Xcode to learn iOS development. It
   sends hydration reminders every 30 minutes during the day.
 
